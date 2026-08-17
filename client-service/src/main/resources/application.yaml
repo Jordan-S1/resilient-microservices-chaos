@@ -1,0 +1,115 @@
+# Application Configuration
+spring:
+  application:
+    name: client-service
+
+server:
+  port: 8081
+
+# Backend service URL
+backend:
+  service:
+    url: ${BACKEND_URL:http://localhost:8080}
+
+# Logging configuration
+logging:
+  level:
+    com.distributedsystems.client: INFO
+    io.github.resilience4j: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Resilience4j Configuration
+resilience4j:
+  # Circuit Breaker Configuration
+  circuitbreaker:
+    instances:
+      backendService:
+        # Circuit Breaker will open after 50% failure rate
+        failureRateThreshold: 50
+
+        # Minimum number of calls before circuit breaker calculates error rate
+        minimumNumberOfCalls: 5
+
+        # Number of permitted calls when circuit is half-open
+        permittedNumberOfCallsInHalfOpenState: 3
+
+        # Wait duration before transitioning from OPEN to HALF_OPEN (in seconds)
+        waitDurationInOpenState: 10s
+
+        # Size of the sliding window (number of calls to track)
+        slidingWindowSize: 10
+
+        # Type of sliding window (COUNT_BASED or TIME_BASED)
+        slidingWindowType: COUNT_BASED
+
+        # Automatically transition from OPEN to HALF_OPEN
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+        # Slow call duration threshold (in milliseconds)
+        slowCallDurationThreshold: 5000
+
+        # Slow call rate threshold (percentage)
+        slowCallRateThreshold: 100
+
+        # Record exceptions as failures
+        recordExceptions:
+          - java.lang.RuntimeException
+          - org.springframework.web.client.HttpServerErrorException
+          - org.springframework.web.client.ResourceAccessException
+
+        # Ignore these exceptions (don't count as failures)
+        ignoreExceptions:
+          - java.lang.IllegalArgumentException
+
+  # Retry Configuration
+  retry:
+    instances:
+      backendService:
+        # Maximum number of retry attempts (3 attempts = 1 original + 2 retries)
+        maxAttempts: 3
+
+        # Wait duration between retry attempts (exponential backoff base)
+        waitDuration: 1000ms
+
+        # Enable exponential backoff
+        enableExponentialBackoff: true
+
+        # Exponential backoff multiplier
+        exponentialBackoffMultiplier: 2
+
+        # Enable randomized wait duration (jitter)
+        enableRandomizedWait: true
+
+        # Randomization factor for jitter (0.5 = ±50%)
+        randomizedWaitFactor: 0.5
+
+        # Retry on these exceptions
+        retryExceptions:
+          - java.lang.RuntimeException
+          - org.springframework.web.client.HttpServerErrorException
+          - org.springframework.web.client.ResourceAccessException
+
+        # Don't retry on these exceptions
+        ignoreExceptions:
+          - java.lang.IllegalArgumentException
+
+# Actuator endpoints (for monitoring)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,circuitbreakers,retries
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+  metrics:
+    export:
+      simple:
+        enabled: true
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true

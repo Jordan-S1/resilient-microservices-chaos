@@ -1,0 +1,1109 @@
+{
+  "chaoslib-version": "1.44.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "node": "Jordan-PC",
+  "experiment": {
+    "title": "Experiment: Complete Backend Service Outage",
+    "description": "Scale backend service to 0 replicas to simulate complete outage. Circuit breaker should open quickly and prevent retry storms.",
+    "configuration": {
+      "client_url": {
+        "type": "env",
+        "key": "CLIENT_URL",
+        "default": "http://localhost:8081"
+      },
+      "backend_url": {
+        "type": "env",
+        "key": "BACKEND_URL",
+        "default": "http://localhost:8080"
+      },
+      "namespace": {
+        "type": "env",
+        "key": "NAMESPACE",
+        "default": "default"
+      }
+    },
+    "steady-state-hypothesis": {
+      "title": "System is ready for testing",
+      "probes": [
+        {
+          "type": "probe",
+          "name": "client-service-responds",
+          "tolerance": 200,
+          "provider": {
+            "type": "http",
+            "url": "${client_url}/api/health",
+            "timeout": 5
+          }
+        }
+      ]
+    },
+    "method": [
+      {
+        "type": "action",
+        "name": "reset-circuit-breaker-before-test",
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker-reset",
+          "method": "POST",
+          "timeout": 5
+        },
+        "pauses": {
+          "after": 3
+        }
+      },
+      {
+        "type": "action",
+        "name": "scale-backend-to-zero",
+        "provider": {
+          "type": "python",
+          "module": "chaosk8s.deployment.actions",
+          "func": "scale_deployment",
+          "arguments": {
+            "name": "backend-service",
+            "replicas": 0,
+            "ns": "${namespace}"
+          }
+        },
+        "pauses": {
+          "after": 5
+        }
+      },
+      {
+        "type": "probe",
+        "name": "verify-backend-scaled-down",
+        "tolerance": 0,
+        "provider": {
+          "type": "python",
+          "module": "chaosk8s.pod.probes",
+          "func": "count_pods",
+          "arguments": {
+            "label_selector": "app=backend-service",
+            "ns": "${namespace}"
+          }
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-1",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-2",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-3",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-4",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-5",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-6",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-7",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-8",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-9",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "request-10",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      {
+        "type": "probe",
+        "name": "check-circuit-breaker-state",
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker-state",
+          "timeout": 5
+        }
+      },
+      {
+        "type": "probe",
+        "name": "verify-fallback-response-available",
+        "tolerance": 200,
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 5
+        }
+      }
+    ],
+    "rollbacks": [
+      {
+        "type": "action",
+        "name": "restore-backend-service",
+        "provider": {
+          "type": "python",
+          "module": "chaosk8s.deployment.actions",
+          "func": "scale_deployment",
+          "arguments": {
+            "name": "backend-service",
+            "replicas": 2,
+            "ns": "${namespace}"
+          }
+        },
+        "pauses": {
+          "after": 20
+        }
+      },
+      {
+        "type": "probe",
+        "name": "wait-for-backend-pods",
+        "tolerance": 2,
+        "provider": {
+          "type": "python",
+          "module": "chaosk8s.pod.probes",
+          "func": "count_pods",
+          "arguments": {
+            "label_selector": "app=backend-service",
+            "phase": "Running",
+            "ns": "${namespace}"
+          }
+        },
+        "pauses": {
+          "after": 10
+        }
+      },
+      {
+        "type": "action",
+        "name": "reset-circuit-breaker-state",
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker-reset",
+          "method": "POST",
+          "timeout": 5
+        }
+      }
+    ],
+    "dry": null
+  },
+  "start": "2025-11-07T21:40:19.867784+00:00",
+  "status": "completed",
+  "deviated": false,
+  "steady_states": {
+    "before": {
+      "steady_state_met": true,
+      "probes": [
+        {
+          "activity": {
+            "type": "probe",
+            "name": "client-service-responds",
+            "tolerance": 200,
+            "provider": {
+              "type": "http",
+              "url": "${client_url}/api/health",
+              "timeout": 5
+            }
+          },
+          "output": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json",
+              "Transfer-Encoding": "chunked",
+              "Date": "Fri, 07 Nov 2025 21:40:18 GMT",
+              "Keep-Alive": "timeout=60",
+              "Connection": "keep-alive"
+            },
+            "body": {
+              "service": "ClientService",
+              "status": "healthy"
+            }
+          },
+          "start": "2025-11-07T21:40:19.868599+00:00",
+          "status": "succeeded",
+          "end": "2025-11-07T21:40:20.008946+00:00",
+          "duration": 0.140347,
+          "tolerance_met": true
+        }
+      ]
+    },
+    "after": {
+      "steady_state_met": true,
+      "probes": [
+        {
+          "activity": {
+            "type": "probe",
+            "name": "client-service-responds",
+            "tolerance": 200,
+            "provider": {
+              "type": "http",
+              "url": "${client_url}/api/health",
+              "timeout": 5
+            }
+          },
+          "output": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json",
+              "Transfer-Encoding": "chunked",
+              "Date": "Fri, 07 Nov 2025 21:40:53 GMT",
+              "Keep-Alive": "timeout=60",
+              "Connection": "keep-alive"
+            },
+            "body": {
+              "service": "ClientService",
+              "status": "healthy"
+            }
+          },
+          "start": "2025-11-07T21:40:54.548911+00:00",
+          "status": "succeeded",
+          "end": "2025-11-07T21:40:54.579476+00:00",
+          "duration": 0.030565,
+          "tolerance_met": true
+        }
+      ]
+    },
+    "during": []
+  },
+  "run": [
+    {
+      "activity": {
+        "type": "action",
+        "name": "reset-circuit-breaker-before-test",
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker-reset",
+          "method": "POST",
+          "timeout": 5
+        },
+        "pauses": {
+          "after": 3
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:18 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "message": "Circuit Breaker reset to CLOSED state",
+          "newState": "CLOSED",
+          "timestamp": "2025-11-07T21:40:18.669420512"
+        }
+      },
+      "start": "2025-11-07T21:40:20.010234+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:20.191043+00:00",
+      "duration": 0.180809
+    },
+    {
+      "activity": {
+        "type": "action",
+        "name": "scale-backend-to-zero",
+        "provider": {
+          "type": "python",
+          "module": "chaosk8s.deployment.actions",
+          "func": "scale_deployment",
+          "arguments": {
+            "name": "backend-service",
+            "replicas": 0,
+            "ns": "${namespace}"
+          }
+        },
+        "pauses": {
+          "after": 5
+        }
+      },
+      "output": null,
+      "start": "2025-11-07T21:40:23.193945+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:23.271150+00:00",
+      "duration": 0.077205
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "verify-backend-scaled-down",
+        "tolerance": 0,
+        "provider": {
+          "type": "python",
+          "module": "chaosk8s.pod.probes",
+          "func": "count_pods",
+          "arguments": {
+            "label_selector": "app=backend-service",
+            "ns": "${namespace}"
+          }
+        }
+      },
+      "output": 2,
+      "start": "2025-11-07T21:40:28.272409+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:28.609142+00:00",
+      "duration": 0.336733
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-1",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": null,
+      "start": "2025-11-07T21:40:28.609627+00:00",
+      "status": "failed",
+      "exception": [
+        "Traceback (most recent call last):\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 534, in _make_request\n    response = conn.getresponse()\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\urllib3\\connection.py\", line 516, in getresponse\n    httplib_response = super().getresponse()\n",
+        "  File \"C:\\Users\\jorda\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\http\\client.py\", line 1430, in getresponse\n    response.begin()\n    ~~~~~~~~~~~~~~^^\n",
+        "  File \"C:\\Users\\jorda\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\http\\client.py\", line 331, in begin\n    version, status, reason = self._read_status()\n                              ~~~~~~~~~~~~~~~~~^^\n",
+        "  File \"C:\\Users\\jorda\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\http\\client.py\", line 292, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n",
+        "  File \"C:\\Users\\jorda\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\socket.py\", line 719, in readinto\n    return self._sock.recv_into(b)\n           ~~~~~~~~~~~~~~~~~~~~^^^\n",
+        "TimeoutError: timed out\n",
+        "\nThe above exception was the direct cause of the following exception:\n\n",
+        "Traceback (most recent call last):\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\requests\\adapters.py\", line 644, in send\n    resp = conn.urlopen(\n        method=request.method,\n    ...<9 lines>...\n        chunked=chunked,\n    )\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 841, in urlopen\n    retries = retries.increment(\n        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]\n    )\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\urllib3\\util\\retry.py\", line 474, in increment\n    raise reraise(type(error), error, _stacktrace)\n          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\urllib3\\util\\util.py\", line 39, in reraise\n    raise value\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 787, in urlopen\n    response = self._make_request(\n        conn,\n    ...<10 lines>...\n        **response_kw,\n    )\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 536, in _make_request\n    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 367, in _raise_timeout\n    raise ReadTimeoutError(\n        self, url, f\"Read timed out. (read timeout={timeout_value})\"\n    ) from err\n",
+        "urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', port=8081): Read timed out. (read timeout=10)\n",
+        "\nDuring handling of the above exception, another exception occurred:\n\n",
+        "Traceback (most recent call last):\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\chaoslib\\provider\\http.py\", line 51, in run_http_activity\n    r = s.get(\n        url,\n    ...<3 lines>...\n        verify=verify_tls,\n    )\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\requests\\sessions.py\", line 602, in get\n    return self.request(\"GET\", url, **kwargs)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\requests\\sessions.py\", line 589, in request\n    resp = self.send(prep, **send_kwargs)\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\requests\\sessions.py\", line 703, in send\n    r = adapter.send(request, **kwargs)\n",
+        "  File \"C:\\Users\\jorda\\IdeaProjects\\Lab_3\\chaos-env\\Lib\\site-packages\\requests\\adapters.py\", line 690, in send\n    raise ReadTimeout(e, request=request)\n",
+        "requests.exceptions.ReadTimeout: HTTPConnectionPool(host='localhost', port=8081): Read timed out. (read timeout=10)\n",
+        "\nDuring handling of the above exception, another exception occurred:\n\n",
+        "chaoslib.exceptions.ActivityFailed: activity took too long to complete\n"
+      ],
+      "end": "2025-11-07T21:40:38.642227+00:00",
+      "duration": 10.0326
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-2",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:42 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "CLOSED",
+          "timestamp": "2025-11-07T21:40:42.054315949",
+          "backendData": {
+            "reason": "RuntimeException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:42.053343812"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:39.643337+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:41.448340+00:00",
+      "duration": 1.805003
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-3",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:44 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "CLOSED",
+          "timestamp": "2025-11-07T21:40:44.203362493",
+          "backendData": {
+            "reason": "RuntimeException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:44.203316813"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:42.449621+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:43.398175+00:00",
+      "duration": 0.948554
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-4",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:43 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "CLOSED",
+          "timestamp": "2025-11-07T21:40:43.630729998",
+          "backendData": {
+            "reason": "RuntimeException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:43.630646313"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:44.400163+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:45.361219+00:00",
+      "duration": 0.961056
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-5",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:45 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "CLOSED",
+          "timestamp": "2025-11-07T21:40:45.796232041",
+          "backendData": {
+            "reason": "RuntimeException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:45.796211806"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:46.362943+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:47.326011+00:00",
+      "duration": 0.963068
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-6",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:47 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "OPEN",
+          "timestamp": "2025-11-07T21:40:47.978429867",
+          "backendData": {
+            "reason": "RuntimeException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:47.978405324"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:48.327499+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:49.312624+00:00",
+      "duration": 0.985125
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-7",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:49 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "OPEN",
+          "timestamp": "2025-11-07T21:40:49.134934869",
+          "backendData": {
+            "reason": "CallNotPermittedException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:49.134906704"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:50.316325+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:50.361492+00:00",
+      "duration": 0.045167
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-8",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:50 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "OPEN",
+          "timestamp": "2025-11-07T21:40:50.266171820",
+          "backendData": {
+            "reason": "CallNotPermittedException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:50.266139177"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:51.363180+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:51.389211+00:00",
+      "duration": 0.026031
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-9",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:51 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "OPEN",
+          "timestamp": "2025-11-07T21:40:51.404591306",
+          "backendData": {
+            "reason": "CallNotPermittedException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:51.404561463"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:52.391942+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:52.423827+00:00",
+      "duration": 0.031885
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "request-10",
+        "tolerance": [
+          200,
+          500,
+          503
+        ],
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 10
+        },
+        "pauses": {
+          "after": 1
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:52 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "OPEN",
+          "timestamp": "2025-11-07T21:40:52.578272044",
+          "backendData": {
+            "reason": "CallNotPermittedException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:52.578241591"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:53.425330+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:53.493677+00:00",
+      "duration": 0.068347
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "check-circuit-breaker-state",
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker-state",
+          "timeout": 5
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:53 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "state": "OPEN",
+          "metrics": {
+            "numberOfSuccessfulCalls": 0,
+            "numberOfNotPermittedCalls": 4,
+            "failureRate": "100.00%",
+            "numberOfFailedCalls": 5
+          },
+          "timestamp": "2025-11-07T21:40:53.713878524"
+        }
+      },
+      "start": "2025-11-07T21:40:54.495246+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:54.527342+00:00",
+      "duration": 0.032096
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "verify-fallback-response-available",
+        "tolerance": 200,
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker",
+          "timeout": 5
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:40:53 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "pattern": "Circuit Breaker",
+          "circuitBreakerState": "OPEN",
+          "timestamp": "2025-11-07T21:40:53.740486377",
+          "backendData": {
+            "reason": "CallNotPermittedException",
+            "data": "Fallback data - backend service is currently unavailable",
+            "message": "Service temporarily unavailable - using cached/fallback data",
+            "fallback": true,
+            "timestamp": "2025-11-07T21:40:53.740466507"
+          },
+          "status": "success"
+        }
+      },
+      "start": "2025-11-07T21:40:54.527771+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:54.547849+00:00",
+      "duration": 0.020078
+    }
+  ],
+  "rollbacks": [
+    {
+      "activity": {
+        "type": "action",
+        "name": "restore-backend-service",
+        "provider": {
+          "type": "python",
+          "module": "chaosk8s.deployment.actions",
+          "func": "scale_deployment",
+          "arguments": {
+            "name": "backend-service",
+            "replicas": 2,
+            "ns": "${namespace}"
+          }
+        },
+        "pauses": {
+          "after": 20
+        }
+      },
+      "output": null,
+      "start": "2025-11-07T21:40:54.581209+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:40:54.611433+00:00",
+      "duration": 0.030224
+    },
+    {
+      "activity": {
+        "type": "probe",
+        "name": "wait-for-backend-pods",
+        "tolerance": 2,
+        "provider": {
+          "type": "python",
+          "module": "chaosk8s.pod.probes",
+          "func": "count_pods",
+          "arguments": {
+            "label_selector": "app=backend-service",
+            "phase": "Running",
+            "ns": "${namespace}"
+          }
+        },
+        "pauses": {
+          "after": 10
+        }
+      },
+      "output": 2,
+      "start": "2025-11-07T21:41:14.613868+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:41:14.653127+00:00",
+      "duration": 0.039259
+    },
+    {
+      "activity": {
+        "type": "action",
+        "name": "reset-circuit-breaker-state",
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/resilience/circuit-breaker-reset",
+          "method": "POST",
+          "timeout": 5
+        }
+      },
+      "output": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Date": "Fri, 07 Nov 2025 21:41:24 GMT",
+          "Keep-Alive": "timeout=60",
+          "Connection": "keep-alive"
+        },
+        "body": {
+          "message": "Circuit Breaker reset to CLOSED state",
+          "newState": "CLOSED",
+          "timestamp": "2025-11-07T21:41:24.169254531"
+        }
+      },
+      "start": "2025-11-07T21:41:24.654600+00:00",
+      "status": "succeeded",
+      "end": "2025-11-07T21:41:24.691890+00:00",
+      "duration": 0.03729
+    }
+  ],
+  "end": "2025-11-07T21:41:24.692094+00:00",
+  "duration": 64.82435870170593
+}

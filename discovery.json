@@ -1,0 +1,3539 @@
+{
+  "chaoslib_version": "1.44.0",
+  "id": "52740ef8-a829-4e95-ac85-d689973321e9",
+  "target": "kubernetes",
+  "date": "2025-11-07T13:23:58.245040+00:00",
+  "platform": {
+    "system": "Windows",
+    "node": "Jordan-PC",
+    "release": "11",
+    "version": "10.0.26200",
+    "machine": "AMD64",
+    "proc": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python": "3.13.2"
+  },
+  "extension": {
+    "name": "chaostoolkit-kubernetes",
+    "version": "0.39.0"
+  },
+  "activities": [
+    {
+      "type": "action",
+      "name": "kill_microservice",
+      "mod": "chaosk8s.actions",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": "name in ({name})",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "remove_service_endpoint",
+      "mod": "chaosk8s.actions",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "scale_microservice",
+      "mod": "chaosk8s.actions",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "replicas",
+          "type": "integer"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "start_microservice",
+      "mod": "chaosk8s.actions",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "spec_path",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "name": "all_microservices_healthy",
+      "mod": "chaosk8s.probes",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "object"
+    },
+    {
+      "type": "probe",
+      "name": "deployment_is_fully_available",
+      "mod": "chaosk8s.probes",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "timeout",
+          "default": 30,
+          "type": "integer"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "name": "deployment_is_not_fully_available",
+      "mod": "chaosk8s.probes",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "timeout",
+          "default": 30,
+          "type": "integer"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "name": "microservice_available_and_healthy",
+      "mod": "chaosk8s.probes",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "object"
+    },
+    {
+      "type": "probe",
+      "name": "microservice_is_not_available",
+      "mod": "chaosk8s.probes",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": "name in ({name})",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "probe",
+      "name": "read_microservices_logs",
+      "mod": "chaosk8s.probes",
+      "doc": "Fetch logs for all the pods with the label `\"name\"` set to `name` and\nreturn a dictionary with the keys being the pod's name and the values\nthe logs of said pod. If `name` is not provided, use only the\n`label_selector` instead.\n\nWhen your pod has several containers, you should also set `container_name`\nto clarify which container you want to read logs from.\n\nIf you provide `last`, this returns the logs of the last N seconds\nuntil now. This can set to a fluent delta such as `10 minutes`.\n\nYou may also set `from_previous` to `True` to capture the logs of a\nprevious pod's incarnation, if any.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "last",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "from_previous",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "label_selector",
+          "default": "name in ({name})",
+          "type": "string"
+        },
+        {
+          "name": "container_name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "secret_exists",
+      "mod": "chaosk8s.probes",
+      "doc": "Lookup a secret by its name and returns False when\nthe secret was not found.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "probe",
+      "name": "service_endpoint_is_initialized",
+      "mod": "chaosk8s.probes",
+      "doc": "!!!DEPRECATED!!!",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": "name in ({name})",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "create_daemon_set",
+      "mod": "chaosk8s.daemonset.actions",
+      "doc": "Create a daemon set described by the daemon set spec, which must be the\npath to the JSON or YAML representation of the daemon_set.",
+      "arguments": [
+        {
+          "name": "spec_path",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "delete_daemon_set",
+      "mod": "chaosk8s.daemonset.actions",
+      "doc": "Delete a daemon set by `name` or `label_selector` in the namespace `ns`.\n\nThe daemon set is deleted without a graceful period to trigger an abrupt\ntermination.\n\nIf neither `name` nor `label_selector` is specified, all the daemon sets\nwill be deleted in the namespace.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "update_daemon_set",
+      "mod": "chaosk8s.daemonset.actions",
+      "doc": "Update the specification of the targeted daemon set according to spec.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "spec",
+          "type": "mapping"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "daemon_set_available_and_healthy",
+      "mod": "chaosk8s.daemonset.probes",
+      "doc": "Lookup a daemon set by `name` in the namespace `ns`.\n\nThe selected resources are matched by the given `label_selector`.\n\nReturn `True` if daemon set is available, otherwise `False`.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "daemon_set_fully_available",
+      "mod": "chaosk8s.daemonset.probes",
+      "doc": "Wait until all the daemon set expected replicas are available.\nOnce this state is reached, return `True`.\nIf the state is not reached after `timeout` seconds, return `False`",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "timeout",
+          "default": 30,
+          "type": "integer"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "daemon_set_not_fully_available",
+      "mod": "chaosk8s.daemonset.probes",
+      "doc": "Wait until the daemon set gets into an intermediate state where not all\nexpected replicas are available. Once this state is reached, return `True`.\nIf the state is not reached after `timeout` seconds, return `False`.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "timeout",
+          "default": 30,
+          "type": "integer"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "daemon_set_partially_available",
+      "mod": "chaosk8s.daemonset.probes",
+      "doc": "Check whether if the given daemon set state is ready or at-least partially\nready. Return `True` if dameon set is partially available, otherwise `False`",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "create_deployment",
+      "mod": "chaosk8s.deployment.actions",
+      "doc": "Create a deployment described by the deployment config, which must be the\npath to the JSON or YAML representation of the deployment.",
+      "arguments": [
+        {
+          "name": "spec_path",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "delete_deployment",
+      "mod": "chaosk8s.deployment.actions",
+      "doc": "Delete a deployment by `name` or `label_selector` in the namespace `ns`.\n\nThe deployment is deleted without a graceful period to trigger an abrupt\ntermination.\n\nIf neither `name` nor `label_selector` is specified, all the deployments\nwill be deleted in the namespace.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "rollout_deployment",
+      "mod": "chaosk8s.deployment.actions",
+      "doc": "Rolling the deployment. The `name` is the name of the deployment.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "scale_deployment",
+      "mod": "chaosk8s.deployment.actions",
+      "doc": "Scale a deployment up or down. The `name` is the name of the deployment.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "replicas",
+          "type": "integer"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "deployment_available_and_healthy",
+      "mod": "chaosk8s.deployment.probes",
+      "doc": "Lookup a deployment by `name` in the namespace `ns`.\n\nThe selected resources are matched by the given `label_selector`.\n\nRaises :exc:`chaoslib.exceptions.ActivityFailed` when the state is not\nas expected. Unless `raise_on_unavailable` is set to `False` which means\nthe probe will return `False` rather than raise the exception.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "raise_on_unavailable",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "object"
+    },
+    {
+      "type": "action",
+      "name": "deployment_fully_available",
+      "mod": "chaosk8s.deployment.probes",
+      "doc": "Wait until all the deployment expected replicas are available.\nOnce this state is reached, return `True`.\nIf the state is not reached after `timeout` seconds, a\n:exc:`chaoslib.exceptions.ActivityFailed` exception is raised.\n\nIf `raise_on_not_fully_available` is set to `False`, return `False` instead\nof raising the exception.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "timeout",
+          "default": 30,
+          "type": "integer"
+        },
+        {
+          "name": "raise_on_not_fully_available",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "object"
+    },
+    {
+      "type": "action",
+      "name": "deployment_not_fully_available",
+      "mod": "chaosk8s.deployment.probes",
+      "doc": "Wait until the deployment gets into an intermediate state where not all\nexpected replicas are available. Once this state is reached, return `True`.\nIf the state is not reached after `timeout` seconds, a\n:exc:`chaoslib.exceptions.ActivityFailed` exception is raised.\n\nIf `raise_on_fully_available` is set to `False`, return `False` instead\nof raising the exception.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "timeout",
+          "default": 30,
+          "type": "integer"
+        },
+        {
+          "name": "raise_on_fully_available",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "object"
+    },
+    {
+      "type": "action",
+      "name": "deployment_partially_available",
+      "mod": "chaosk8s.deployment.probes",
+      "doc": "Check whether if the given deployment state is ready or at-least partially\nready.\nRaises :exc:`chaoslib.exceptions.ActivityFailed` when the state is not\nas expected. Unless `raise_on_not_partially_available` is set to `False`\nwhich means the probe will return `False` rather than raise the exception.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "raise_on_not_partially_available",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "object"
+    },
+    {
+      "type": "action",
+      "name": "create_namespace",
+      "mod": "chaosk8s.namespace.actions",
+      "doc": "Create a namespace from the specified spec_path, which must be\nthe path to the JSON or YAML representation of the namespace.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "spec_path",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "delete_namespace",
+      "mod": "chaosk8s.namespace.actions",
+      "doc": "Remove the given namespace",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "namespace_exists",
+      "mod": "chaosk8s.namespace.probes",
+      "doc": "Lookup a namespace by its name and returns False when\nthe namespace was not found.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "allow_dns_access",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Convenient helper rule to DNS access from all pods\nin a namespace, unless `label_selectors, in which case, only matching pods\nwill be impacted.",
+      "arguments": [
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "create_ingress",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Create an ingress object from the specified spec_path, which must be\nthe path to the JSON or YAML representation of the ingress.",
+      "arguments": [
+        {
+          "name": "spec_path",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "create_network_policy",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Create a network policy in the given namespace eitehr from the definition\nas `spec` or from a file containing the definition at `spec_path`.",
+      "arguments": [
+        {
+          "name": "spec",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "spec_path",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "delete_ingress",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Remove the given ingress",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "deny_all_egress",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Convenient helper rule to deny all egress network from all pods in a\nnamespace, unless `label_selectors, in which case, only matching pods will\nbe impacted.",
+      "arguments": [
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "deny_all_ingress",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Convenient helper policy to deny ingress network to all pods in a\nnamespace, unless `label_selectors, in which case, only matching pods will\nbe impacted.",
+      "arguments": [
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "remove_allow_dns_access",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Remove the rule set by the `allow_dns_access` action.",
+      "arguments": [
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "remove_deny_all_egress",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Remove the rule set by the `deny_all_egress` action.",
+      "arguments": [
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "remove_deny_all_ingress",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Remove the rule set by the `deny_all_ingress` action.",
+      "arguments": [
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "remove_network_policy",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Create a network policy in the given namespace eitehr from the definition\nas `spec` or from a file containing the definition at `spec_path`.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "update_ingress",
+      "mod": "chaosk8s.networking.actions",
+      "doc": "Update the specification of the targeted ingress according to spec.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "spec",
+          "type": "mapping"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "ingress_exists",
+      "mod": "chaosk8s.networking.probes",
+      "doc": "Lookup a ingress by its name and returns False when\nthe ingress was not found.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "cordon_node",
+      "mod": "chaosk8s.node.actions",
+      "doc": "Cordon nodes matching the given label or name, so that no pods\nare scheduled on them any longer.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "list"
+    },
+    {
+      "type": "action",
+      "name": "create_node",
+      "mod": "chaosk8s.node.actions",
+      "doc": "Create one new node in the cluster.\n\nDue to the way things work on certain cloud providers, you won't be able\nto use this meaningfully on them. For instance on GCE, this will likely\nfail.\n\nSee also: https://github.com/kubernetes/community/blob/master/contributors/devel/api-conventions.md#idempotency",
+      "arguments": [
+        {
+          "name": "meta",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "spec",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "object"
+    },
+    {
+      "type": "action",
+      "name": "delete_nodes",
+      "mod": "chaosk8s.node.actions",
+      "doc": "Delete nodes gracefully. Select the appropriate nodes by label.\n\nNodes are not drained beforehand so we can see how cluster behaves. Nodes\ncannot be restarted, they are really deleted. Please be careful when using\nthis action.\n\nOn certain cloud providers, you also need to delete the underneath VM\ninstance as well afterwards. This is the case on GCE for instance.\n\nIf `all` is set to `True`, all nodes will be terminated.\nIf `rand` is set to `True`, one random node will be terminated.\nIf \u0300`count` is set to a positive number, only a upto `count` nodes\n(randomly picked) will be terminated. Otherwise, the first retrieved node\nwill be terminated.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "all",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "rand",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "count",
+          "default": null,
+          "type": "integer"
+        },
+        {
+          "name": "grace_period_seconds",
+          "default": null,
+          "type": "integer"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "pod_label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "pod_namespace",
+          "default": null,
+          "type": "string"
+        }
+      ],
+      "return_type": "list"
+    },
+    {
+      "type": "action",
+      "name": "drain_nodes",
+      "mod": "chaosk8s.node.actions",
+      "doc": "Drain nodes matching the given label or name, so that no pods are scheduled\non them any longer and running pods are evicted.\n\nIt does a similar job to `kubectl drain --ignore-daemonsets` or\n`kubectl drain --delete-local-data --ignore-daemonsets` if\n`delete_pods_with_local_storage` is set to `True`. There is no\nequivalent to the `kubectl drain --force` flag.\n\nYou probably want to call `uncordon` from in your experiment's rollbacks.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "delete_pods_with_local_storage",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "timeout",
+          "default": 120,
+          "type": "integer"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "count",
+          "default": null,
+          "type": "integer"
+        },
+        {
+          "name": "pod_label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "pod_namespace",
+          "default": null,
+          "type": "string"
+        }
+      ],
+      "return_type": "list"
+    },
+    {
+      "type": "action",
+      "name": "uncordon_node",
+      "mod": "chaosk8s.node.actions",
+      "doc": "Uncordon nodes matching the given label name, so that pods can be\nscheduled on them again.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "list"
+    },
+    {
+      "type": "action",
+      "name": "all_nodes_must_be_ready_to_schedule",
+      "mod": "chaosk8s.node.probes",
+      "doc": "Verifies that all nodes in the cluster are in `Ready` condition and can\nbe scheduled. You can select a subset of nodes by specifying a\n`label_selector`.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "configuration",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "get_all_node_status_conditions",
+      "mod": "chaosk8s.node.probes",
+      "doc": "Get all nodes conditions. You can select a subset of nodes by specifying a\n`label_selector`.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "configuration",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "list"
+    },
+    {
+      "type": "action",
+      "name": "get_nodes",
+      "mod": "chaosk8s.node.probes",
+      "doc": "List all Kubernetes worker nodes in your cluster. You may filter nodes\nby specifying a label selector.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "configuration",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "nodes_must_be_healthy",
+      "mod": "chaosk8s.node.probes",
+      "doc": "Verifies the state of the following node conditions:\n\n* FrequentKubeletRestart must be False\n* FrequentDockerRestart must be False\n* FrequentContainerdRestart must be False\n* ReadonlyFilesystem must be False\n* KernelDeadlock must be False\n* CorruptDockerOverlay2 must be False\n* FrequentUnregisterNetDevice must be False\n* NetworkUnavailable must be False\n* FrequentKubeletRestart must be False\n* MemoryPressure must be False\n* DiskPressure must be False\n* PIDPressure must be False\n* Ready must be True\n\nFor all matching nodes, if any is not in the expected state, returns False.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "configuration",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "verify_nodes_condition",
+      "mod": "chaosk8s.node.probes",
+      "doc": "For each select node, verifies that the gievn condition is met.",
+      "arguments": [
+        {
+          "name": "condition_type",
+          "default": "PIDPressure",
+          "type": "string"
+        },
+        {
+          "name": "condition_value",
+          "default": "False",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "configuration",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "exec_in_pods",
+      "mod": "chaosk8s.pod.actions",
+      "doc": "Execute the command `cmd` in the specified pod's container.\nSelect the appropriate pods by label and/or name patterns.\nWhenever a pattern is provided for the name, all pods retrieved will be\nfiltered out if their name do not match the given pattern.\n\nIf neither `label_selector` nor `name_pattern` are provided, all pods\nin the namespace will be selected to execute the command.\n\nIf `all` is set to `True`, all matching pods will be affected.\n\nValue of `qty` varies based on `mode`.\nIf `mode` is set to `fixed`, then `qty` refers to number of pods affected.\nIf `mode` is set to `percentage`, then `qty` refers to\npercentage of pods, from 1 to 100, to be affected.\nDefault `mode` is `fixed` and default `qty` is `1`.\n\nIf `order` is set to `oldest`, the retrieved pods will be ordered\nby the pods creation_timestamp, with the oldest pod first in list.\n\nIf `rand` is set to `True`, n random pods will be affected\nOtherwise, the first retrieved n pods will be used\n\nThe `cmd` should be a string or a sequence of program arguments. Providing\na sequence of arguments is generally preferred, as it allows the action to\ntake care of any required escaping and quoting (e.g. to permit spaces in the\narguments). If passing a single string it will be split automatically.",
+      "arguments": [
+        {
+          "name": "cmd",
+          "type": "object"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "name_pattern",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "all",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "rand",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "mode",
+          "default": "fixed",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "default": 1,
+          "type": "integer"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "order",
+          "default": "alphabetic",
+          "type": "string"
+        },
+        {
+          "name": "container_name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "request_timeout",
+          "default": 60,
+          "type": "integer"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "list"
+    },
+    {
+      "type": "action",
+      "name": "terminate_pods",
+      "mod": "chaosk8s.pod.actions",
+      "doc": "Terminate a pod gracefully. Select the appropriate pods by label and/or\nname patterns. Whenever a pattern is provided for the name, all pods\nretrieved will be filtered out if their name do not match the given\npattern.\n\nIf neither `label_selector` nor `name_pattern` are provided, all pods\nin the namespace will be selected for termination.\n\nIf `all` is set to `True`, all matching pods will be terminated.\n\nValue of `qty` varies based on `mode`.\nIf `mode` is set to `fixed`, then `qty` refers to number of pods to be\nterminated. If `mode` is set to `percentage`, then `qty` refers to\npercentage of pods, from 1 to 100, to be terminated.\nDefault `mode` is `fixed` and default `qty` is `1`.\n\nIf `order` is set to `oldest`, the retrieved pods will be ordered\nby the pods creation_timestamp, with the oldest pod first in list.\n\nIf `rand` is set to `True`, n random pods will be terminated\nOtherwise, the first retrieved n pods will be terminated.\n\nIf `grace_period` is greater than or equal to 0, it will\nbe used as the grace period (in seconds) to terminate the pods.\nOtherwise, the default pod's grace period will be used.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "name_pattern",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "all",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "rand",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "mode",
+          "default": "fixed",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "default": 1,
+          "type": "integer"
+        },
+        {
+          "name": "grace_period",
+          "default": -1,
+          "type": "integer"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "order",
+          "default": "alphabetic",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "name": "count_min_pods",
+      "mod": "chaosk8s.pod.probes",
+      "doc": "Check if minimum number of pods are running.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "type": "string"
+        },
+        {
+          "name": "phase",
+          "default": "Running",
+          "type": "string"
+        },
+        {
+          "name": "min_count",
+          "default": 2,
+          "type": "integer"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "probe",
+      "name": "count_pods",
+      "mod": "chaosk8s.pod.probes",
+      "doc": "Count the number of pods matching the given selector in a given `phase`, if\none is given.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "type": "string"
+        },
+        {
+          "name": "phase",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "integer"
+    },
+    {
+      "type": "probe",
+      "name": "pod_is_not_available",
+      "mod": "chaosk8s.pod.probes",
+      "doc": "Lookup pods with a `name` label set to the given `name` in the specified\n`ns`.\n\nRaises :exc:`chaoslib.exceptions.ActivityFailed` when one of the pods\nwith the specified `name` is in the `\"Running\"` phase.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": "name in ({name})",
+          "type": "string"
+        },
+        {
+          "name": "raise_on_is_available",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "probe",
+      "name": "pods_in_conditions",
+      "mod": "chaosk8s.pod.probes",
+      "doc": "Lookup a pod by `label_selector` in the namespace `ns`.\n\nRaises :exc:`chaoslib.exceptions.ActivityFailed` if one of the given\nconditions type/status is not as expected unless\n`raise_on_invalid_conditions`. In that case, returns `False`.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "type": "string"
+        },
+        {
+          "name": "conditions",
+          "type": "list"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "raise_on_invalid_conditions",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "probe",
+      "name": "pods_in_phase",
+      "mod": "chaosk8s.pod.probes",
+      "doc": "Lookup a pod by `label_selector` in the namespace `ns`.\n\nRaises :exc:`chaoslib.exceptions.ActivityFailed` when the state is not\nas expected unless `raise_on_invalid_phase`. In that case, returns `False`.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "type": "string"
+        },
+        {
+          "name": "phase",
+          "default": "Running",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "raise_on_invalid_phase",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "probe",
+      "name": "pods_not_in_phase",
+      "mod": "chaosk8s.pod.probes",
+      "doc": "Lookup a pod by `label_selector` in the namespace `ns`.\n\nRaises :exc:`chaoslib.exceptions.ActivityFailed` when the pod is in the\ngiven phase and should not have, unless\n`raise_on_in_phase`. In that case, returns `False`.",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "type": "string"
+        },
+        {
+          "name": "phase",
+          "default": "Running",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "raise_on_in_phase",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "probe",
+      "name": "read_pod_logs",
+      "mod": "chaosk8s.pod.probes",
+      "doc": "Fetch logs for all the pods with the label `\"name\"` set to `name` and\nreturn a dictionary with the keys being the pod's name and the values\nthe logs of said pod. If `name` is not provided, use only the\n`label_selector` instead.\n\nWhen your pod has several containers, you should also set `container_name`\nto clarify which container you want to read logs from.\n\nIf you provide `last`, this returns the logs of the last N seconds\nuntil now. This can set to a fluent delta such as `10 minutes`.\n\nYou may also set `from_previous` to `True` to capture the logs of a\nprevious pod's incarnation, if any.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "last",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "from_previous",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "label_selector",
+          "default": "name in ({name})",
+          "type": "string"
+        },
+        {
+          "name": "container_name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "should_be_found_in_logs",
+      "mod": "chaosk8s.pod.probes",
+      "doc": "Lookup for the first occurence of `pattern` in the logs of each container\nfetched by the `read_pod_logs` probe.\n\nIf `all_containers` is set the match must occur on all continers. Otherwise,\nallow for only a subset of containers to match the search.",
+      "arguments": [
+        {
+          "name": "pattern",
+          "type": "string"
+        },
+        {
+          "name": "all_containers",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "value",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "delete_replica_set",
+      "mod": "chaosk8s.replicaset.actions",
+      "doc": "Delete a replica set by `name` or `label_selector` in the namespace `ns`.\n\nThe replica set is deleted without a graceful period to trigger an abrupt\ntermination.\n\nIf neither `name` nor `label_selector` is specified, all the replica sets\nwill be deleted in the namespace.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "create_service_endpoint",
+      "mod": "chaosk8s.service.actions",
+      "doc": "Create a service endpoint described by the service config, which must be\nthe path to the JSON or YAML representation of the service.",
+      "arguments": [
+        {
+          "name": "spec_path",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "delete_service",
+      "mod": "chaosk8s.service.actions",
+      "doc": "Remove the given service",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "service_is_initialized",
+      "mod": "chaosk8s.service.probes",
+      "doc": "Lookup a service endpoint by its name and raises :exc:`FailedProbe` when\nthe service was not found or not initialized.\n\nIf `raise_if_service_not_initialized` is set to `False` return `False`\nwhen probe isn't as expected. Otherwise raises\n`chaoslib.exceptions.ActivityFailed`",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "raise_if_service_not_initialized",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "create_secret",
+      "mod": "chaosk8s.secret.actions",
+      "doc": "Create a secret endpoint described by the secret config, which must be\nthe path to the JSON or YAML representation of the secret.",
+      "arguments": [
+        {
+          "name": "spec_path",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "delete_secret",
+      "mod": "chaosk8s.secret.actions",
+      "doc": "Remove the given secret",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "secret_exists",
+      "mod": "chaosk8s.secret.probes",
+      "doc": "Lookup a secret by its name and returns False when\nthe secret was not found.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "boolean"
+    },
+    {
+      "type": "action",
+      "name": "create_statefulset",
+      "mod": "chaosk8s.statefulset.actions",
+      "doc": "Create a statefulset described by the service config, which must be\nthe path to the JSON or YAML representation of the statefulset.",
+      "arguments": [
+        {
+          "name": "spec_path",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "remove_statefulset",
+      "mod": "chaosk8s.statefulset.actions",
+      "doc": "Remove a statefulset by `name` or `label_selector` in the namespace `ns`.\n\nThe statefulset is removed by deleting it without\n    a graceful period to trigger an abrupt termination.\n\nIf neither `name` nor `label_selector` is specified, all the statefulsets\nwill be deleted in the namespace.",
+      "arguments": [
+        {
+          "name": "name",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "scale_statefulset",
+      "mod": "chaosk8s.statefulset.actions",
+      "doc": "Scale a stateful set up or down. The `name` is the name of the stateful\nset.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "replicas",
+          "type": "integer"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "name": "statefulset_fully_available",
+      "mod": "chaosk8s.statefulset.probes",
+      "doc": "Wait until all the statefulSet expected replicas are available.\nOnce this state is reached, return `True`.\nIf the state is not reached after `timeout` seconds, a\n:exc:`chaoslib.exceptions.ActivityFailed` exception is raised.\n\nIf `raise_on_not_fully_available` is set to `False`, return `False` instead\nof raising the exception.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "timeout",
+          "default": 30,
+          "type": "integer"
+        },
+        {
+          "name": "raise_on_not_fully_available",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "probe",
+      "name": "statefulset_not_fully_available",
+      "mod": "chaosk8s.statefulset.probes",
+      "doc": "Wait until the statefulSet gets into an intermediate state where not all\nexpected replicas are available. Once this state is reached, return `True`.\nIf the state is not reached after `timeout` seconds, a\n:exc:`chaoslib.exceptions.ActivityFailed` exception is raised.\n\nIf `raise_on_fully_available` is set to `False`, return `False` instead\nof raising the exception.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "timeout",
+          "default": 30,
+          "type": "integer"
+        },
+        {
+          "name": "raise_on_fully_available",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "apply_from_json",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Apply the given custom resource, given as a JSON string, to the cluster.",
+      "arguments": [
+        {
+          "name": "resource",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "apply_from_yaml",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Apply the given custom resource, given as a YAML string, to the cluster.",
+      "arguments": [
+        {
+          "name": "resource",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "create_cluster_custom_object",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Delete a custom object in the given namespace.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "resource",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "resource_as_yaml_file",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "create_custom_object",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Create a custom object in the given namespace. Its custom resource\ndefinition must already exists or this will fail with a 404.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "resource",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "resource_as_yaml_file",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "delete_cluster_custom_object",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Delete a custom object cluster wide.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "delete_custom_object",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Create a custom object cluster wide. Its custom resource\ndefinition must already exists or this will fail with a 404.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "patch_cluster_custom_object",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Patch a custom object cluster-wide. The resource must be the\nupdated version to apply. Force will re-acquire conflicting fields\nowned by others.\n\nThe resource, or resource_as_yaml_file, must be a JSON Patch document.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "force",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "resource",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "resource_as_yaml_file",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "patch_custom_object",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Patch a custom object in the given namespace. The resource must be the\nupdated version to apply. Force will re-acquire conflicting fields\nowned by others.\n\nThe resource, or resource_as_yaml_file, must be a JSON Patch document.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "force",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "resource",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "resource_as_yaml_file",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "replace_cluster_custom_object",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Replace a custom object in the given namespace. The resource must be the\nnew version to apply.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "force",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "resource",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "resource_as_yaml_file",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "replace_custom_object",
+      "mod": "chaosk8s.crd.actions",
+      "doc": "Replace a custom object in the given namespace. The resource must be the\nnew version to apply.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "force",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "resource",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "resource_as_yaml_file",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "get_cluster_custom_object",
+      "mod": "chaosk8s.crd.probes",
+      "doc": "Get a custom object cluster-wide.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "get_custom_object",
+      "mod": "chaosk8s.crd.probes",
+      "doc": "Get a custom object in the given namespace.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "list_cluster_custom_objects",
+      "mod": "chaosk8s.crd.probes",
+      "doc": "List custom objects cluster-wide.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "list"
+    },
+    {
+      "type": "probe",
+      "name": "list_custom_objects",
+      "mod": "chaosk8s.crd.probes",
+      "doc": "List custom objects in the given namespace.\n\nRead more about custom resources here:\nhttps://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+      "arguments": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "plural",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "list"
+    },
+    {
+      "type": "action",
+      "name": "add_latency",
+      "mod": "chaosk8s.chaosmesh.network.actions",
+      "doc": "Set network delay on a pod.\n\nYou may set the argument starting with `target` to be specific about the\nnetwork link you want to impact.\n\nWhen setting the direction to either `from` or `both`, then a target\nmust be set.\n\nSee: https://chaos-mesh.org/docs/simulate-network-chaos-on-kubernetes/\nSee: https://github.com/chaos-mesh/chaos-mesh/blob/master/config/crd/bases/chaos-mesh.org_networkchaos.yaml",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "mode",
+          "default": "one",
+          "type": "string"
+        },
+        {
+          "name": "mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "direction",
+          "default": "to",
+          "type": "string"
+        },
+        {
+          "name": "latency",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "correlation",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "jitter",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "external_targets",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_mode",
+          "default": "one",
+          "type": "object"
+        },
+        {
+          "name": "target_mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "corrupt_packets",
+      "mod": "chaosk8s.chaosmesh.network.actions",
+      "doc": "Corrupt network packets on a pod.\n\nWhen setting the direction to either `from` or `both`, then a target\nmust be set.\n\nSee: https://chaos-mesh.org/docs/simulate-network-chaos-on-kubernetes/",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "mode",
+          "default": "one",
+          "type": "string"
+        },
+        {
+          "name": "mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "direction",
+          "default": "to",
+          "type": "string"
+        },
+        {
+          "name": "corrupt",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "correlation",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "external_targets",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_mode",
+          "default": "one",
+          "type": "object"
+        },
+        {
+          "name": "target_mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "delete_network_fault",
+      "mod": "chaosk8s.chaosmesh.network.actions",
+      "doc": "Remove a Chaos Mesh network fault.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "duplicate_packets",
+      "mod": "chaosk8s.chaosmesh.network.actions",
+      "doc": "Duplicate network packets on a pod.\n\nWhen setting the direction to either `from` or `both`, then a target\nmust be set.\n\nSee: https://chaos-mesh.org/docs/simulate-network-chaos-on-kubernetes/",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "mode",
+          "default": "one",
+          "type": "string"
+        },
+        {
+          "name": "mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "direction",
+          "default": "to",
+          "type": "string"
+        },
+        {
+          "name": "duplicate",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "correlation",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "external_targets",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_mode",
+          "default": "one",
+          "type": "object"
+        },
+        {
+          "name": "target_mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "reorder_packets",
+      "mod": "chaosk8s.chaosmesh.network.actions",
+      "doc": "Reorder network packets on a pod.\n\nWhen setting the direction to either `from` or `both`, then a target\nmust be set.\n\nSee: https://chaos-mesh.org/docs/simulate-network-chaos-on-kubernetes/",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "mode",
+          "default": "one",
+          "type": "string"
+        },
+        {
+          "name": "mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "direction",
+          "default": "to",
+          "type": "string"
+        },
+        {
+          "name": "reorder",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "correlation",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "gap",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "external_targets",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_mode",
+          "default": "one",
+          "type": "object"
+        },
+        {
+          "name": "target_mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "set_bandwidth",
+      "mod": "chaosk8s.chaosmesh.network.actions",
+      "doc": "Simulate bandwdith on a pod.\n\nWhen setting the direction to either `from` or `both`, then a target\nmust be set.\n\nSee: https://chaos-mesh.org/docs/simulate-network-chaos-on-kubernetes/",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "rate",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "name": "buffer",
+          "type": "integer"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "mode",
+          "default": "one",
+          "type": "string"
+        },
+        {
+          "name": "mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "direction",
+          "default": "to",
+          "type": "string"
+        },
+        {
+          "name": "peakrate",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "minburst",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "external_targets",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_mode",
+          "default": "one",
+          "type": "object"
+        },
+        {
+          "name": "target_mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "set_loss",
+      "mod": "chaosk8s.chaosmesh.network.actions",
+      "doc": "Set network loss on a pod.\n\nYou may set the argument starting with `target` to be specific about the\nnetwork link you want to impact.\n\nWhen setting the direction to either `from` or `both`, then a target\nmust be set.\n\nSee: https://chaos-mesh.org/docs/simulate-network-chaos-on-kubernetes/",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "mode",
+          "default": "one",
+          "type": "string"
+        },
+        {
+          "name": "mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "direction",
+          "default": "to",
+          "type": "string"
+        },
+        {
+          "name": "loss",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "correlation",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "external_targets",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_mode",
+          "default": "one",
+          "type": "object"
+        },
+        {
+          "name": "target_mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "target_annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "delete_stressor",
+      "mod": "chaosk8s.chaosmesh.stress.actions",
+      "doc": "Remove a Chaos Mesh stressor.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "stress_cpu",
+      "mod": "chaosk8s.chaosmesh.stress.actions",
+      "doc": "Stress the CPU to impact a process/container.\n\nSee: https://chaos-mesh.org/docs/simulate-heavy-stress-on-kubernetes/",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "workers",
+          "type": "integer"
+        },
+        {
+          "name": "load",
+          "type": "integer"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "mode",
+          "default": "one",
+          "type": "string"
+        },
+        {
+          "name": "mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "direction",
+          "default": "to",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "default": "30s",
+          "type": "string"
+        },
+        {
+          "name": "container_names",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "stressng_stressors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "action",
+      "name": "stress_memory",
+      "mod": "chaosk8s.chaosmesh.stress.actions",
+      "doc": "Stress the memory to impact a process/container.\n\nSee: https://chaos-mesh.org/docs/simulate-heavy-stress-on-kubernetes/",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "workers",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "size",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "oom_score",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "time_to_get_to_size",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "namespaces_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "label_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "annotations_selectors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "mode",
+          "default": "one",
+          "type": "string"
+        },
+        {
+          "name": "mode_value",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "direction",
+          "default": "to",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "default": "30s",
+          "type": "string"
+        },
+        {
+          "name": "container_names",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "stressng_stressors",
+          "default": null,
+          "type": "object"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "get_network_fault",
+      "mod": "chaosk8s.chaosmesh.network.probes",
+      "doc": "Get a specific Chaos Mesh network fault.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "get_network_faults",
+      "mod": "chaosk8s.chaosmesh.network.probes",
+      "doc": "List all Chaos Mesh network faults.",
+      "arguments": [
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "get_stressor",
+      "mod": "chaosk8s.chaosmesh.stress.probes",
+      "doc": "Get a specific Chaos Mesh CPU/memory stressor.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "get_stressors",
+      "mod": "chaosk8s.chaosmesh.stress.probes",
+      "doc": "List all Chaos Mesh network CPU/memory stressors.",
+      "arguments": [
+        {
+          "name": "ns",
+          "default": "default",
+          "type": "string"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    },
+    {
+      "type": "probe",
+      "name": "get_events",
+      "mod": "chaosk8s.event.probes",
+      "doc": "Retrieve Kubernetes events across all namespaces. If a `label_selector`\nis set, filter to that selector only.\n\nThe right values for `field_selector` come from\nhttps://github.com/kubernetes/kubernetes/blob/d1a2a134c532109540025c990697a6900c2e62fc/pkg/apis/events/v1/conversion.go#L66",
+      "arguments": [
+        {
+          "name": "label_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "field_selector",
+          "default": null,
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "default": 100,
+          "type": "integer"
+        },
+        {
+          "name": "configuration",
+          "default": null,
+          "type": "mapping"
+        },
+        {
+          "name": "secrets",
+          "default": null,
+          "type": "mapping"
+        }
+      ],
+      "return_type": "mapping"
+    }
+  ],
+  "system": null
+}

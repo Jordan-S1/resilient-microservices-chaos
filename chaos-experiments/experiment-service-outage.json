@@ -1,0 +1,278 @@
+{
+  "title": "Experiment: Complete Backend Service Outage",
+  "description": "Scale backend service to 0 replicas to simulate complete outage. Circuit breaker should open quickly and prevent retry storms.",
+  "configuration": {
+    "client_url": {
+      "type": "env",
+      "key": "CLIENT_URL",
+      "default": "http://localhost:8081"
+    },
+    "backend_url": {
+      "type": "env",
+      "key": "BACKEND_URL",
+      "default": "http://localhost:8080"
+    },
+    "namespace": {
+      "type": "env",
+      "key": "NAMESPACE",
+      "default": "default"
+    }
+  },
+  "steady-state-hypothesis": {
+    "title": "System is ready for testing",
+    "probes": [
+      {
+        "type": "probe",
+        "name": "client-service-responds",
+        "tolerance": 200,
+        "provider": {
+          "type": "http",
+          "url": "${client_url}/api/health",
+          "timeout": 5
+        }
+      }
+    ]
+  },
+  "method": [
+    {
+      "type": "action",
+      "name": "reset-circuit-breaker-before-test",
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker-reset",
+        "method": "POST",
+        "timeout": 5
+      },
+      "pauses": {
+        "after": 3
+      }
+    },
+    {
+      "type": "action",
+      "name": "scale-backend-to-zero",
+      "provider": {
+        "type": "python",
+        "module": "chaosk8s.deployment.actions",
+        "func": "scale_deployment",
+        "arguments": {
+          "name": "backend-service",
+          "replicas": 0,
+          "ns": "${namespace}"
+        }
+      },
+      "pauses": {
+        "after": 5
+      }
+    },
+    {
+      "type": "probe",
+      "name": "verify-backend-scaled-down",
+      "tolerance": 0,
+      "provider": {
+        "type": "python",
+        "module": "chaosk8s.pod.probes",
+        "func": "count_pods",
+        "arguments": {
+          "label_selector": "app=backend-service",
+          "ns": "${namespace}"
+        }
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-1",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-2",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-3",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-4",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-5",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-6",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-7",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-8",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-9",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "request-10",
+      "tolerance": [200, 500, 503],
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 10
+      },
+      "pauses": {
+        "after": 1
+      }
+    },
+    {
+      "type": "probe",
+      "name": "check-circuit-breaker-state",
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker-state",
+        "timeout": 5
+      }
+    },
+    {
+      "type": "probe",
+      "name": "verify-fallback-response-available",
+      "tolerance": 200,
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker",
+        "timeout": 5
+      }
+    }
+  ],
+  "rollbacks": [
+    {
+      "type": "action",
+      "name": "restore-backend-service",
+      "provider": {
+        "type": "python",
+        "module": "chaosk8s.deployment.actions",
+        "func": "scale_deployment",
+        "arguments": {
+          "name": "backend-service",
+          "replicas": 2,
+          "ns": "${namespace}"
+        }
+      },
+      "pauses": {
+        "after": 20
+      }
+    },
+    {
+      "type": "probe",
+      "name": "wait-for-backend-pods",
+      "tolerance": 2,
+      "provider": {
+        "type": "python",
+        "module": "chaosk8s.pod.probes",
+        "func": "count_pods",
+        "arguments": {
+          "label_selector": "app=backend-service",
+          "phase": "Running",
+          "ns": "${namespace}"
+        }
+      },
+      "pauses": {
+        "after": 10
+      }
+    },
+    {
+      "type": "action",
+      "name": "reset-circuit-breaker-state",
+      "provider": {
+        "type": "http",
+        "url": "${client_url}/api/resilience/circuit-breaker-reset",
+        "method": "POST",
+        "timeout": 5
+      }
+    }
+  ]
+}
